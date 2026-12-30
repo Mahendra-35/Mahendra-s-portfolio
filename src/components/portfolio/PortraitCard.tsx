@@ -42,8 +42,8 @@ export function PortraitCard() {
                 <img
                   src={profile.portrait}
                   alt={`Portrait of ${profile.name}`}
-                  width={1254}
-                  height={1254}
+                  width={1000}
+                  height={1000}
                   fetchPriority="high"
                   decoding="async"
                   className="h-full w-full origin-top object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"

@@ -1,8 +1,11 @@
 /** All portfolio content. Source of truth: Mahendra's résumé. */
 
-/** Set these to the uploaded files' asset URLs; null shows the monogram and the web résumé. */
-const portrait: string | null = null;
-const resume: string | null = null;
+import portraitAsset from "@/assets/mahendra-varma-portrait.webp.asset.json";
+import resumeAsset from "@/assets/mahendra-varma-resume.pdf.asset.json";
+
+/** Null shows the monogram and the web résumé instead. */
+const portrait: string | null = portraitAsset.url;
+const resume: string | null = resumeAsset.url;
 
 export const profile = {
   name: "Bommidi Mahendra Varma",
