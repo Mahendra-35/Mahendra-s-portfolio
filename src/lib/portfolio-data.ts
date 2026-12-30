@@ -1,11 +1,8 @@
 /** All portfolio content. Source of truth: Mahendra's résumé. */
 
-import portraitAsset from "@/assets/mahendra-varma-portrait.webp.asset.json";
-import resumeAsset from "@/assets/mahendra-varma-resume.pdf.asset.json";
-
-/** Null shows the monogram and the web résumé instead. */
-const portrait: string | null = portraitAsset.url;
-const resume: string | null = resumeAsset.url;
+/** Files should be placed inside the public folder. */
+const portrait: string | null = "/mahendra-varma-portrait.png";
+const resume: string | null = "/resume.pdf";
 
 export const profile = {
   name: "Bommidi Mahendra Varma",
@@ -56,30 +53,70 @@ export const services = [
   },
 ];
 
-export type SkillGroup = { title: string; skills: string[]; wide?: boolean };
+export type SkillGroup = {
+  title: string;
+  skills: string[];
+  wide?: boolean;
+};
 
 export const skillGroups: SkillGroup[] = [
-  { title: "Programming Languages", skills: ["Python", "Java (Basic)"] },
+  {
+    title: "Programming Languages",
+    skills: ["Python", "Java (Basic)"],
+  },
   {
     title: "Programming Concepts",
     skills: ["Object-Oriented Programming", "Software Development Life Cycle"],
   },
-  { title: "Web Technologies", skills: ["HTML5", "CSS3", "JavaScript (Basic)", "Django (Basic)"] },
+  {
+    title: "Web Technologies",
+    skills: ["HTML5", "CSS3", "JavaScript (Basic)", "Django (Basic)"],
+  },
   {
     title: "Databases",
-    skills: ["SQL", "DBMS", "Joins", "Subqueries", "CTEs", "Aggregate Functions", "Window Functions"],
+    skills: [
+      "SQL",
+      "DBMS",
+      "Joins",
+      "Subqueries",
+      "CTEs",
+      "Aggregate Functions",
+      "Window Functions",
+    ],
     wide: true,
   },
-  { title: "Cloud", skills: ["AWS IAM", "Amazon EC2", "Amazon S3", "Cloud Computing Fundamentals"] },
-  { title: "Tools & Platforms", skills: ["VS Code", "Git", "GitHub", "Excel"] },
+  {
+    title: "Cloud",
+    skills: [
+      "AWS IAM",
+      "Amazon EC2",
+      "Amazon S3",
+      "Cloud Computing Fundamentals",
+    ],
+  },
+  {
+    title: "Tools & Platforms",
+    skills: ["VS Code", "Git", "GitHub", "Excel"],
+  },
   {
     title: "Soft Skills",
-    skills: ["Quick Learner", "Time Management", "Adaptability", "Team Collaboration"],
+    skills: [
+      "Quick Learner",
+      "Time Management",
+      "Adaptability",
+      "Team Collaboration",
+    ],
     wide: true,
   },
 ];
 
-export const projectFilters = ["All", "Full Stack", "Web Apps", "Data Analysis"] as const;
+export const projectFilters = [
+  "All",
+  "Full Stack",
+  "Web Apps",
+  "Data Analysis",
+] as const;
+
 export type ProjectFilter = (typeof projectFilters)[number];
 
 export type Project = {

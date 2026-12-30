@@ -1,13 +1,11 @@
 import { useState, type FormEvent } from "react";
-import { useMutation } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
+import emailjs from "@emailjs/browser";
 import { CheckCircle2, Github, Linkedin, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { sendContactMessage } from "@/lib/contact.functions";
 import { contactSchema, type ContactInput } from "@/lib/contact-schema";
 import { profile } from "@/lib/portfolio-data";
 import { SectionHeading } from "./SectionHeading";
@@ -17,44 +15,65 @@ type Errors = Partial<Record<keyof ContactInput, string>>;
 
 const empty: ContactInput = { name: "", email: "", message: "", trap: "" };
 
+const SERVICE_ID = "service_9d3wnl6";
+const TEMPLATE_ID = "template_qpcvz2i";
+const PUBLIC_KEY = "j7rfVEOUwitk_shnu";
+
 export function Contact() {
   const [values, setValues] = useState<ContactInput>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
-  const send = useServerFn(sendContactMessage);
-  const mutation = useMutation({
-    mutationFn: (input: ContactInput) => send({ data: input }),
-    onSuccess: (result) => {
-      if (!result.ok) {
-        toast.error("Your message couldn't be sent. Please try again, or email me directly.");
-        return;
-      }
-      setValues(empty);
-      setSent(true);
-      toast.success("Message sent. Thank you!");
-    },
-    onError: () => toast.error("Your message couldn't be sent. Please try again, or email me directly."),
-  });
+  const [isSending, setIsSending] = useState(false);
 
   const set = (key: keyof ContactInput, value: string) => {
     setValues((current) => ({ ...current, [key]: value }));
     setErrors((current) => ({ ...current, [key]: "" }));
   };
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
     const result = contactSchema.safeParse(values);
+
     if (!result.success) {
       const next: Errors = {};
+
       for (const issue of result.error.issues) {
         const key = issue.path[0] as keyof ContactInput;
         next[key] ??= issue.message;
       }
+
       setErrors(next);
       return;
     }
+
+    if (result.data.trap) return;
+
+    setIsSending(true);
     setSent(false);
-    mutation.mutate(result.data);
+
+    try {
+      await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        {
+          name: result.data.name,
+          email: result.data.email,
+          message: result.data.message,
+          title: "Portfolio Contact Message",
+        },
+        { publicKey: PUBLIC_KEY }
+      );
+
+      setValues(empty);
+      setSent(true);
+      toast.success("Message sent. Thank you!");
+    } catch (error) {
+      console.error("EmailJS error:", error);
+      toast.error("Your message couldn't be sent. Please try again.");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const details = [
@@ -90,6 +109,7 @@ export function Contact() {
         accent="together"
         intro="Hiring for an entry-level role, or have a question about a project? Send me a message."
       />
+
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <ul className="space-y-3">
           {details.map(({ icon: Icon, label, value, href }) => (
@@ -97,7 +117,8 @@ export function Contact() {
               <a
                 href={href}
                 {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-                className="glass-card group flex items-center gap-4 p-4" onPointerMove={spotlight}
+                className="glass-card group flex items-center gap-4 p-4"
+                onPointerMove={spotlight}
               >
                 <span className="icon-tile">
                   <Icon aria-hidden="true" className="size-5" />
@@ -109,6 +130,7 @@ export function Contact() {
               </a>
             </li>
           ))}
+
           <li data-reveal className="flex items-center gap-3 px-4 pt-3 text-sm text-muted-foreground">
             <MapPin aria-hidden="true" className="size-4" /> {profile.location}
           </li>
@@ -128,6 +150,7 @@ export function Contact() {
                 />
                 {error("name")}
               </div>
+
               <div>
                 <Label htmlFor="contact-email">Email</Label>
                 <Input
@@ -141,6 +164,7 @@ export function Contact() {
                 {error("email")}
               </div>
             </div>
+
             <div>
               <Label htmlFor="contact-message">Message</Label>
               <Textarea
@@ -152,7 +176,7 @@ export function Contact() {
               />
               {error("message")}
             </div>
-            {/* A checkbox, not a text field: browsers autofill hidden text fields with the visitor's name. */}
+
             <input
               type="checkbox"
               name="confirm_contact"
@@ -163,9 +187,10 @@ export function Contact() {
               aria-hidden="true"
               className="absolute left-[-9999px] h-0 w-0"
             />
+
             <div className="flex flex-wrap items-center gap-4">
-              <Button type="submit" size="pill" variant="glow" disabled={mutation.isPending}>
-                {mutation.isPending ? (
+              <Button type="submit" size="pill" variant="glow" disabled={isSending}>
+                {isSending ? (
                   <>
                     Sending… <Loader2 aria-hidden="true" className="animate-spin" />
                   </>
@@ -175,10 +200,12 @@ export function Contact() {
                   </>
                 )}
               </Button>
+
               <p role="status" className="flex items-center gap-2 text-sm text-primary">
                 {sent ? (
                   <>
-                    <CheckCircle2 aria-hidden="true" className="size-4" /> Message sent. Thank you!
+                    <CheckCircle2 aria-hidden="true" className="size-4" />
+                    Message sent. Thank you!
                   </>
                 ) : null}
               </p>
