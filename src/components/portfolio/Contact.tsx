@@ -152,14 +152,14 @@ export function Contact() {
               />
               {error("message")}
             </div>
+            {/* A checkbox, not a text field: browsers autofill hidden text fields with the visitor's name. */}
             <input
-              type="text"
-              name="company_website"
-              aria-label="Leave this field empty"
-              value={values.trap}
-              onChange={(e) => set("trap", e.target.value)}
+              type="checkbox"
+              name="confirm_contact"
+              aria-label="Leave this box unticked"
+              checked={values.trap !== ""}
+              onChange={(e) => set("trap", e.target.checked ? "on" : "")}
               tabIndex={-1}
-              autoComplete="off"
               aria-hidden="true"
               className="absolute left-[-9999px] h-0 w-0"
             />
