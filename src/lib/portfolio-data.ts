@@ -16,7 +16,7 @@ export const profile = {
   phoneHref: "tel:+919553638615",
   email: "varmamahendra255@gmail.com",
   github: "https://github.com/Mahendra-35",
-  linkedin: "https://www.linkedin.com/in/mahendra-varma-bommidi-488b10343",
+  linkedin: "https://www.linkedin.com/in/mahendra-varma-bommidi-488b10343/",
   portrait,
   resume,
   resumeFileName: "Bommidi-Mahendra-Varma-Resume.pdf",
