@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All portfolio content lives in `src/lib/portfolio-data.ts`; components read from it and never hard-code personal facts. Why: one source of truth taken from the résumé.
+- Animation goes through `src/lib/motion.ts` (GSAP + Lenis) and is gated on `MOTION_OK`; content must stay visible with reduced motion or if scripts fail. Why: accessibility and no blank sections.
+- Contact messages are written by the `sendContactMessage` server function with the admin client; `contact_submissions` has no public policies. Why: visitors must never read stored messages.

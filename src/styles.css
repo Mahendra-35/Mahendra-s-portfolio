@@ -32,6 +32,13 @@
  */
 
 @theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", "Manrope", ui-sans-serif, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-signal: var(--signal);
+  --color-iris: var(--iris);
+  --shadow-glow: 0 10px 40px -12px color-mix(in oklab, var(--primary) 65%, transparent);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -59,100 +66,635 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
-:root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+/* Light: warm paper with deep green ink. */
+:root,
+.paper {
+  --radius: 0.875rem;
+  --background: oklch(0.972 0.01 115);
+  --foreground: oklch(0.2 0.025 190);
+  --card: oklch(0.995 0.004 115);
+  --card-foreground: oklch(0.2 0.025 190);
+  --primary: oklch(0.47 0.13 152);
+  --primary-foreground: oklch(0.985 0.012 125);
+  --signal: oklch(0.5 0.11 215);
+  --iris: oklch(0.52 0.19 292);
+  --secondary: oklch(0.93 0.016 120);
+  --muted: oklch(0.93 0.016 120);
+  --muted-foreground: oklch(0.43 0.025 190);
+  --accent: oklch(0.93 0.016 120);
+  --border: oklch(0.3 0.04 170 / 16%);
+  --input: oklch(0.3 0.04 170 / 26%);
+  --ring: oklch(0.5 0.14 152);
+  --destructive: oklch(0.52 0.21 27);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --destructive-foreground: oklch(0.985 0.012 125);
 }
 
+/* Dark: obsidian with an electric lime-to-aqua signal. */
 .dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
+  --background: oklch(0.135 0.012 215);
+  --foreground: oklch(0.965 0.01 120);
+  --card: oklch(0.185 0.015 215);
+  --card-foreground: oklch(0.965 0.01 120);
+  --primary: oklch(0.89 0.19 128);
+  --primary-foreground: oklch(0.19 0.04 135);
+  --signal: oklch(0.82 0.13 195);
+  --iris: oklch(0.62 0.2 292);
+  --secondary: oklch(0.235 0.018 215);
+  --muted: oklch(0.235 0.018 215);
+  --muted-foreground: oklch(0.75 0.022 200);
+  --accent: oklch(0.235 0.018 215);
+  --border: oklch(0.92 0.04 150 / 12%);
+  --input: oklch(0.92 0.04 150 / 22%);
+  --ring: oklch(0.89 0.19 128);
+  --destructive: oklch(0.72 0.18 22);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --destructive-foreground: oklch(0.16 0.02 20);
+}
+
+/* The résumé sheet stays light paper in both themes. */
+.dark .paper {
+  color-scheme: light;
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
   }
-
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  section[id],
+  [data-anchor] {
+    scroll-margin-top: 5.5rem;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility section {
+  padding-block: 5rem;
+  @media (width >= 48rem) {
+    padding-block: 8rem;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--primary), var(--signal));
+  background-clip: text;
+  color: transparent;
+}
+
+@utility serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+@utility glass-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl);
+  background:
+    radial-gradient(
+      24rem circle at var(--mx, 50%) var(--my, -40%),
+      color-mix(in oklab, var(--primary) 11%, transparent),
+      transparent 65%
+    ),
+    color-mix(in oklab, var(--card) 62%, transparent);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 7%, transparent);
+  transition:
+    border-color 0.35s,
+    box-shadow 0.35s;
+  &:hover {
+    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 7%, transparent),
+      0 28px 60px -34px color-mix(in oklab, var(--primary) 70%, transparent);
+  }
+}
+
+@utility gradient-edge {
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--signal), transparent);
+  }
+}
+
+@utility icon-tile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-lg);
+  color: var(--primary);
+  border: 1px solid color-mix(in oklab, var(--primary) 28%, transparent);
+  background: color-mix(in oklab, var(--primary) 11%, transparent);
+}
+
+@utility icon-link {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+  &:hover {
+    color: var(--foreground);
+    background: var(--secondary);
+  }
+}
+
+@utility chip {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.875rem;
+  background: color-mix(in oklab, var(--secondary) 55%, transparent);
+}
+
+@utility status-dot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--primary);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--primary);
+    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+@utility timeline-dot {
+  position: absolute;
+  left: 0;
+  top: 1.75rem;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  border: 3px solid var(--primary);
+  background: var(--background);
+  box-shadow: 0 0 0 5px color-mix(in oklab, var(--primary) 16%, transparent);
+}
+
+@utility project-art {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-color: color-mix(in oklab, var(--primary) 6%, var(--card));
+  background-image:
+    radial-gradient(
+      circle at 85% 0%,
+      color-mix(in oklab, var(--signal) 26%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 0% 100%,
+      color-mix(in oklab, var(--iris) 22%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size:
+    auto,
+    auto,
+    28px 28px,
+    28px 28px;
+}
+
+@utility art-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  padding: 1rem;
+  box-shadow: 0 22px 46px -20px color-mix(in oklab, var(--primary) 50%, transparent);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Floating label on the 3D portrait card. */
+@utility float-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  background: color-mix(in oklab, var(--card) 78%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 30px -16px color-mix(in oklab, var(--primary) 60%, transparent);
+  animation: bob 5s ease-in-out infinite;
+}
+
+/* Page background: drifting colour washes over a faint grid, plus film grain. */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--border) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--border) 45%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 30%, transparent 100%);
+}
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  animation: drift 24s ease-in-out infinite alternate;
+}
+.aurora::before {
+  top: -32vmax;
+  right: -20vmax;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--primary) 17%, transparent),
+    transparent
+  );
+}
+.aurora::after {
+  bottom: -36vmax;
+  left: -26vmax;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--iris) 20%, transparent),
+    transparent
+  );
+  animation-delay: -12s;
+}
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Cursor: a soft light that follows the pointer and a ring that grows over links. */
+.cursor-glow,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.cursor-glow {
+  z-index: -1;
+  width: 34rem;
+  height: 34rem;
+  margin: -17rem 0 0 -17rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--signal) 11%, transparent),
+    transparent
+  );
+}
+.cursor-ring {
+  z-index: 70;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--primary) 70%, transparent);
+  transition:
+    opacity 0.4s,
+    scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.3s;
+}
+.cursor-on .cursor-glow,
+.cursor-on .cursor-ring {
+  opacity: 1;
+}
+.cursor-ring.is-active {
+  scale: 1.7;
+  background: color-mix(in oklab, var(--primary) 14%, transparent);
+}
+
+/* First-visit loading curtain, CSS only so it can never get stuck. */
+@property --pct {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+.preloader {
+  display: none;
+}
+.intro.motion .preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: var(--background);
+  clip-path: inset(0);
+  animation: preloader-out 0.8s cubic-bezier(0.76, 0, 0.24, 1) 1.2s forwards;
+}
+.preloader-count {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(4rem, 14vw, 9rem);
+  line-height: 1;
+  counter-reset: pct var(--pct);
+  animation: preloader-count 1.15s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+.preloader-count::after {
+  content: counter(pct);
+}
+.preloader-bar {
+  margin-top: 1.5rem;
+  height: 2px;
+  width: min(18rem, 60vw);
+  overflow: hidden;
+  background: var(--border);
+}
+.preloader-bar::after {
+  content: "";
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--primary), var(--signal));
+  animation: preloader-fill 1.15s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+
+/* Hero portrait: rotating gradient border, breathing glow, scan line. */
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.portrait-frame {
+  padding: 2px;
+  border-radius: 2rem;
+  background: conic-gradient(
+    from var(--border-angle),
+    var(--primary),
+    color-mix(in oklab, var(--primary) 12%, transparent) 25%,
+    var(--signal) 50%,
+    color-mix(in oklab, var(--iris) 30%, transparent) 75%,
+    var(--primary)
+  );
+  animation: border-spin 8s linear infinite;
+  box-shadow: 0 40px 80px -40px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+.portrait-glow {
+  position: absolute;
+  inset: -14%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--primary) 38%, transparent),
+    color-mix(in oklab, var(--iris) 24%, transparent) 60%,
+    transparent
+  );
+  filter: blur(34px);
+  opacity: 0.6;
+  animation: breathe 6s ease-in-out infinite;
+  pointer-events: none;
+}
+.portrait-scan {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 38%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--primary) 14%, transparent) 92%,
+    color-mix(in oklab, var(--primary) 70%, transparent) 100%
+  );
+  animation: scan 5.5s ease-in-out infinite;
+}
+
+/* Skills ticker. */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+}
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+  min-width: 100%;
+  justify-content: space-around;
+  animation: marquee 42s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.skill-pill {
+  animation: rise-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.scroll-cue::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 3rem;
+  margin: 0.75rem auto 0;
+  background: linear-gradient(var(--primary), transparent);
+  transform-origin: top;
+  animation: cue 2.2s ease-in-out infinite;
+}
+
+.group:hover .art-panel {
+  transform: translateY(-6px) scale(1.03);
+}
+
+@keyframes border-spin {
+  to {
+    --border-angle: 360deg;
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.9;
+    scale: 1.05;
+  }
+}
+@keyframes drift {
+  to {
+    transform: translate3d(-6vmax, 5vmax, 0) scale(1.1);
+  }
+}
+@keyframes bob {
+  50% {
+    translate: 0 -8px;
+  }
+}
+@keyframes scan {
+  0% {
+    transform: translateY(-110%);
+  }
+  60%,
+  100% {
+    transform: translateY(290%);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes preloader-count {
+  to {
+    --pct: 100;
+  }
+}
+@keyframes preloader-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes preloader-out {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(8px);
+  }
+}
+@keyframes intro-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+.page-enter {
+  animation: page-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Hidden until GSAP runs the entrance; shown anyway after 5s if it never does. */
+.motion [data-intro] {
+  opacity: 0;
+  animation: intro-failsafe 0s linear 5s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .aurora,
+  .noise,
+  .cursor-glow,
+  .cursor-ring,
+  .preloader {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .page-enter {
+    animation: none;
   }
 }
